@@ -1,0 +1,56 @@
+# WXCCS pages site
+
+Bilingual (English / 中文) project portal for every repository published by the
+[WXCCS organization](https://github.com/wxccs).
+
+Built with Vue 3, Vite, Element Plus, Vue Router (hash mode) and vue-i18n.
+The site is a static build and is published to GitHub Pages.
+
+## Featured projects
+
+| Project | Description |
+| --- | --- |
+| [radius](https://github.com/wxccs/radius) | RADIUS protocol library for Go |
+| [tacacs](https://github.com/wxccs/tacacs) | TACACS+ protocol suite for Go |
+| [caddy2-radius-auth](https://github.com/wxccs/caddy2-radius-auth) | RADIUS authentication module for Caddy 2 |
+| [caddy2-tacacs-auth](https://github.com/wxccs/caddy2-tacacs-auth) | TACACS+ authentication module for Caddy 2 |
+| [tinyurl](https://github.com/wxccs/tinyurl) | Self-hosted URL shortener |
+| [python3-dnf-plugin-custom-headers](https://github.com/wxccs/python3-dnf-plugin-custom-headers) | DNF4 plugin for custom HTTP headers |
+| [totem](https://github.com/wxccs/totem) | Cross-platform two-factor authenticator |
+
+## Development
+
+```sh
+npm install
+npm run dev        # dev server at http://localhost:5173/pages-site/
+npm test           # Vitest unit tests
+npm run typecheck  # vue-tsc
+npm run build      # production build in dist/
+npm run preview    # preview the production build
+```
+
+The Vite `base` defaults to `/pages-site/` so asset URLs work on the GitHub
+Pages project site. Override it with the `VITE_BASE` environment variable when
+deploying under a different path or a custom domain.
+
+## Adding or updating a project
+
+Project content is defined in `src/data/projects.ts`. Every entry carries
+English and Chinese text for the tagline, summary, description and feature
+list. The unit tests in `src/data/projects.spec.ts` enforce bilingual
+completeness, unique slugs and the expected repository coverage.
+
+## Deployment
+
+Pushes to `main` run `.github/workflows/deploy.yml`, which tests the site,
+builds it and deploys the `dist` directory through GitHub Actions Pages.
+
+The workflow asks `actions/configure-pages` to enable Pages when it is not
+already configured. If the repository token is not allowed to change Pages
+settings, enable it once manually:
+
+1. Open **Settings → Pages** in the repository.
+2. Set **Source** to **GitHub Actions**.
+3. Re-run the deploy workflow.
+
+Production URL: <https://wxccs.github.io/pages-site/>
