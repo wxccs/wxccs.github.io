@@ -3,7 +3,7 @@
 Bilingual (English / 中文) project portal for every repository published by the
 [WXCCS organization](https://github.com/wxccs).
 
-Built with Vue 3, Vite, Element Plus, Vue Router (hash mode) and vue-i18n.
+Built with Vue 3, Vite, Element Plus, Vue Router (history mode) and vue-i18n.
 The site is a static build and is published to GitHub Pages.
 
 ## Featured projects
@@ -33,6 +33,15 @@ The Vite `base` is derived from `GITHUB_REPOSITORY` in Actions: it is `/` for
 the organization root repository `wxccs.github.io` and `/<repo>/` for project
 repositories. Override it with the `VITE_BASE` environment variable when
 deploying under a different path or a custom domain.
+
+### SPA deep links
+
+GitHub Pages has no server-side rewrite support. The production build copies
+`dist/index.html` to `dist/404.html`, so GitHub Pages serves the app shell for
+deep links such as `/projects/radius`. Vue Router then renders the matching
+page while the browser keeps the clean path. The initial request for such a
+deep link still returns an HTTP `404` status; use a host with rewrite support
+if deep links must return `200`.
 
 ## Adding or updating a project
 
