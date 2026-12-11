@@ -56,7 +56,7 @@ const featuredProjects = projects.slice(0, 4)
           </li>
           <li>
             <a
-              href="https://github.com/wxccs/pages-site"
+              href="https://github.com/wxccs/wxccs.github.io"
               target="_blank"
               rel="noopener"
               class="footer-link"

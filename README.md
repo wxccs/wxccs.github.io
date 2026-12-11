@@ -22,15 +22,16 @@ The site is a static build and is published to GitHub Pages.
 
 ```sh
 npm install
-npm run dev        # dev server at http://localhost:5173/pages-site/
+npm run dev        # dev server at http://localhost:5173/
 npm test           # Vitest unit tests
 npm run typecheck  # vue-tsc
 npm run build      # production build in dist/
 npm run preview    # preview the production build
 ```
 
-The Vite `base` defaults to `/pages-site/` so asset URLs work on the GitHub
-Pages project site. Override it with the `VITE_BASE` environment variable when
+The Vite `base` is derived from `GITHUB_REPOSITORY` in Actions: it is `/` for
+the organization root repository `wxccs.github.io` and `/<repo>/` for project
+repositories. Override it with the `VITE_BASE` environment variable when
 deploying under a different path or a custom domain.
 
 ## Adding or updating a project
@@ -45,6 +46,10 @@ completeness, unique slugs and the expected repository coverage.
 Pushes to `main` run `.github/workflows/deploy.yml`, which tests the site,
 builds it and deploys the `dist` directory through GitHub Actions Pages.
 
+GitHub publishes an organization root site at <https://wxccs.github.io> only
+when the repository is named `wxccs.github.io`, so this repository uses that
+name.
+
 The workflow asks `actions/configure-pages` to enable Pages when it is not
 already configured. If the repository token is not allowed to change Pages
 settings, enable it once manually:
@@ -53,4 +58,4 @@ settings, enable it once manually:
 2. Set **Source** to **GitHub Actions**.
 3. Re-run the deploy workflow.
 
-Production URL: <https://wxccs.github.io/pages-site/>
+Production URL: <https://wxccs.github.io/>
